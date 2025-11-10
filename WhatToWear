@@ -1,0 +1,41 @@
+# Simple outfit suggestion program
+
+weather = input("What's the weather like (sunny, rainy, cold)? ").lower()
+
+# Get valid temperature input
+while True:
+    temp = input("What's the temperature (F)? ")
+    if temp.replace("-", "").isdigit():
+        temp = int(temp)
+        break
+    else:
+        print("Please enter a number (e.g., 70).")
+
+if weather == "sunny":
+    if temp > 80:
+        top, bottoms = "tank top", "shorts"
+        print("Hot day - stay cool!")
+    elif temp > 65:
+        top, bottoms = "t-shirt", "light pants"
+        print("Perfect weather!")
+    else:
+        top, bottoms = "long-sleeve", "jeans"
+        print("Sunny but cool - maybe grab a light jacket.")
+
+elif weather == "rainy":
+    if temp < 60:
+        top, bottoms = "sweater", "jeans"
+        print("Cool and rainy - bring a rain jacket.")
+    else:
+        top, bottoms = "long-sleeve", "leggings"
+        print("Mild rain - don't forget an umbrella.")
+
+elif weather == "cold":
+    top, bottoms = "warm sweater", "pants"
+    print("Cold day - wear a jacket or coat.")
+
+else:
+    top, bottoms = "something comfy", "whatever you like"
+    print("Not sure about that weather - dress how you feel!")
+
+print("\n--- Outfit Suggestion ---\nTop: {}\nBottoms: {}\nHave a good day!".format(top, bottoms))
