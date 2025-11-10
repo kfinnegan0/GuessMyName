@@ -1,0 +1,37 @@
+# Weekend decision helper for college students
+
+print("=== Should You Go Home This Weekend? ===")
+
+fun_plans = input("Do you have fun plans on campus this weekend? (yes/no): ").lower()
+
+if fun_plans == "yes":
+    repeat = input("Will those plans happen again soon? (yes/no): ").lower()
+    if repeat == "yes":
+        print("Then maybe it's okay to head home — you'll catch them next time.")
+    else:
+        print("Sounds like a rare event! You might want to stay and enjoy it.")
+else:
+    print("No big plans? A quiet weekend at home could be nice.")
+
+travel_time = int(input("How many hours would it take to get home? "))
+
+if travel_time > 3:
+    print("That's a long trip. Make sure it's worth the time and gas!")
+elif travel_time > 1:
+    print("Not too bad — a short drive home sounds doable.")
+else:
+    print("Super close! You can go home anytime.")
+
+mandatory_event = input("Do you have a mandatory class, meeting, or game on Sunday? (yes/no): ").lower()
+
+if mandatory_event == "yes":
+    print("You might want to stay nearby to avoid rushing back.")
+else:
+    print("No Sunday commitments — perfect for a weekend at home!")
+
+print("\n--- Decision Summary ---")
+if fun_plans == "no" and mandatory_event == "no" and travel_time <= 3:
+    print("✅ Go home! You’ve earned a break.")
+else:
+    print("🏫 Maybe stay on campus this time.")
+print("Whatever you choose, make it a good weekend!")
