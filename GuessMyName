@@ -1,0 +1,29 @@
+# First name guessing game
+name = "Alex"
+guess = input("Guess my first name: ")
+
+if guess == name:
+    print("Correct! You guessed my name.")
+else:
+    print("Sorry, that's not my name.")
+    first_letter = input("Hint: What is the first letter of my name? ")
+    
+    if first_letter == name[0]:
+        print("Nice! You got the first letter right.")
+    else:
+        print("Nope, that’s not it either.")
+
+    # Give another hint using the length of the name
+    length_guess = int(input("Can you guess how many letters are in my name? "))
+    if length_guess == len(name):
+        print("Good job! You guessed the correct length.")
+    else:
+        difference = abs(length_guess - len(name))
+        print("Close! You were off by", difference, "letters.")
+
+    # Final chance
+    final_guess = input("Last try! What do you think my name is? ")
+    if final_guess == name:
+        print("You got it this time!")
+    else:
+        print("The correct name was:", name)
